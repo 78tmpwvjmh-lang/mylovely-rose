@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year, My Lovely Rose</title>
+
+    <!-- Link Preview Metadata for WhatsApp & Instagram -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="For My Lovely Rose ♥">
+    <meta property="og:description" content="Open the red envelope for your surprise.">
+    <!-- Replace the URL below with the direct image URL (.jpg / .png) of your red envelope -->
+    <meta property="og:image" content="https://i.ibb.co/G38v1ffZ/IMG-4032.jpg">
+
+    <!-- Google Fonts: Elegant Editorial Serifs & Handwritten Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --deep-burgundy: #400D19;
+            --dark-wine: #4A101D;
+            --cherry-red: #721C2B;
+            --soft-ivory: #F8F1E5;
+            --warm-cream: #F2E9D8;
+            --antique-gold: #D6B16D;
+            --dark-charcoal: #343434;
+            --ink-brown: #2E1518;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            overflow: hidden;
+            background-color: var(--deep-burgundy);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--soft-ivory);
+            user-select: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .burgundy-texture {
+            background-color: var(--deep-burgundy);
+            background-image:
+                radial-gradient(circle at 50% 35%, rgba(114, 28, 43, 0.35) 0%, rgba(64, 13, 25, 0.95) 85%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+        }
+
+        .page-section {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.03);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1;
+            overflow: hidden;
+            padding: 28px 16px 72px 16px;
+        }
+
+        .page-section.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        .sparkle-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+            transition: opacity 0.4s ease;
+        }
+
+        .gold-star {
+            position: absolute;
+            color: var(--antique-gold);
+            opacity: 0;
+            animation: twinkle var(--dur, 4s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            filter: drop-shadow(0 0 4px rgba(214, 177, 109, 0.5));
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; transform: scale(0.8) rotate(0deg); }
+            50% { opacity: 0.75; transform: scale(1.15) rotate(18deg); }
+        }
+
+        /* PAGE 1: ENVELOPE */
+        .envelope-prompt {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: clamp(2rem, 6vw, 2.75rem);
+            letter-spacing: 0.04em;
+            color: #E5C585;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+            margin: 0 0 24px 0;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: min(86vw, 360px);
+            max-width: 360px;
+            height: auto;
+            aspect-ratio: 1.45 / 1;
+            flex-shrink: 0;
+            perspective: 1200px;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-4px) scale(1.015);
+        }
+
+        .envelope-wrapper:active {
+            transform: scale(0.985);
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #681726 0%, #52101D 55%, #430B16 100%);
+            border-radius: 4px;
+            box-shadow:
+                0 24px 48px rgba(0, 0, 0, 0.65),
+                0 6px 16px rgba(0, 0, 0, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            overflow: visible;
+        }
+
+        .envelope-body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 4px;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .envelope-letter-peek {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            bottom: 8%;
+            height: 82%;
+            background: var(--soft-ivory);
+            border-radius: 3px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+            z-index: 1;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 14px;
+            color: var(--ink-brown);
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+        }
+
+        .envelope-wrapper.opened .envelope-letter-peek {
+            transform: translateY(-48%);
+        }
+
+        .flap-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #5B1220 0%, #6A1828 100%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            z-index: 3;
+            border-radius: 4px 0 0 4px;
+            filter: drop-shadow(2px 0 3px rgba(0,0,0,0.25));
+        }
+
+        .flap-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(270deg, #56101E 0%, #661626 100%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            z-index: 3;
+            border-radius: 0 4px 4px 0;
+            filter: drop-shadow(-2px 0 3px rgba(0,0,0,0.25));
+        }
+
+        .flap-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #4E0E1B 0%, #631524 85%, #731B2C 100%);
+            clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+            z-index: 4;
+            border-radius: 0 0 4px 4px;
+            filter: drop-shadow(0 -3px 6px rgba(0,0,0,0.35));
+        }
+
+        .flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            background: linear-gradient(180deg, #741C2D 0%, #5B1220 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s ease 0.35s;
+            z-index: 6;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+        }
+
+        .envelope-wrapper.opened .flap-top {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 66px;
+            height: 66px;
+            z-index: 7;
+            transition: opacity 0.35s ease, transform 0.45s ease;
+            filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+        }
+
+        .envelope-wrapper.opened .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -70%) scale(0.8);
+            pointer-events: none;
+        }
+
+        /* PAGE 2: LOVE LETTER */
+        .letter-container {
+            position: relative;
+            width: min(90vw, 410px);
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 14px;
+        }
+
+        .glass-heart-emblem {
+            position: relative;
+            width: 96px;
+            height: 92px;
+            margin-bottom: -44px;
+            z-index: 20;
+            filter: drop-shadow(0 8px 14px rgba(32, 4, 10, 0.55));
+            animation: gentleFloat 4.5s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .handmade-paper {
+            position: relative;
+            width: 100%;
+            background-color: #F6EFE2;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.6) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(226, 212, 187, 0.45) 0%, transparent 60%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23fffdf9' surfaceScale='1.6'%3E%3CfeDistantLight azimuth='45' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.55'/%3E%3C/svg%3E");
+            padding: 52px 24px 30px 24px;
+            color: #2B1719;
+            text-align: center;
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.55),
+                inset 0 0 28px rgba(196, 178, 148, 0.45);
+            border-radius: 6px 8px 7px 9px / 8px 6px 9px 7px;
+            clip-path: polygon(
+                1% 2%, 7% 0.5%, 15% 1.2%, 24% 0.3%, 35% 1%, 48% 0.2%, 61% 1.1%, 74% 0.4%, 86% 1.2%, 95% 0.5%, 99% 1.8%,
+                99.6% 12%, 98.8% 25%, 99.7% 38%, 99% 52%, 99.8% 66%, 98.9% 80%, 99.5% 92%, 98.5% 98.5%,
+                90% 99.6%, 78% 98.8%, 65% 99.7%, 50% 98.9%, 36% 99.6%, 22% 98.7%, 10% 99.5%, 2% 98.4%,
+                0.5% 88%, 1.3% 74%, 0.4% 60%, 1.2% 45%, 0.3% 30%, 1.1% 15%
+            );
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .handmade-paper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .letter-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: clamp(1.35rem, 4.5vw, 1.65rem);
+            letter-spacing: 0.08em;
+            color: #261214;
+            display: inline-block;
+            border-bottom: 1.5px solid #261214;
+            padding-bottom: 2px;
+            margin: 0 0 16px 0;
+        }
+
+        .letter-body {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: clamp(0.95rem, 3.6vw, 1.08rem);
+            line-height: 1.48;
+            color: #2A1618;
+            margin: 0 auto;
+            max-width: 34ch;
+        }
+
+        .letter-signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: clamp(1.05rem, 3.8vw, 1.2rem);
+            color: #3B131B;
+            margin-top: 16px;
+            letter-spacing: 0.02em;
+        }
+
+        /* PAGE 3: FILMSTRIP SCRAPBOOK */
+        .scrapbook-stage {
+            position: relative;
+            width: min(94vw, 420px);
+            height: min(84vh, 660px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lined-scrapbook-paper {
+            position: absolute;
+            right: 2%;
+            top: 8%;
+            bottom: 6%;
+            width: 56%;
+            background-color: #FBF6EC;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 21px,
+                rgba(140, 125, 110, 0.28) 22px
+            );
+            box-shadow: -6px 10px 24px rgba(0, 0, 0, 0.45);
+            border-radius: 2px;
+            padding: 68px 14px 20px 36px;
+            z-index: 2;
+            overflow: hidden;
+            transform: rotate(0.8deg);
+        }
+
+        .faint-script-lines {
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            line-height: 22px;
+            color: rgba(68, 46, 48, 0.62);
+            transform: rotate(-1deg);
+        }
+
+        .favorite-sticker {
+            position: absolute;
+            top: 1%;
+            left: 8%;
+            z-index: 15;
+            background: #F4E6D4;
+            color: #6D1B28;
+            font-family: 'Caveat', cursive;
+            font-weight: 600;
+            font-size: clamp(1.65rem, 5.5vw, 2.1rem);
+            line-height: 0.92;
+            padding: 6px 14px 8px 14px;
+            border-radius: 14px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+            transform: rotate(-3deg);
+            border: 2px solid #F9EFE2;
+        }
+
+        .filmstrip-wrapper {
+            position: absolute;
+            left: 2%;
+            top: 11%;
+            bottom: 3%;
+            width: 58%;
+            background: #161414;
+            border-radius: 3px;
+            padding: 10px 22px;
+            box-shadow: 8px 14px 28px rgba(0, 0, 0, 0.65);
+            transform: rotate(-3.2deg);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 7px;
+        }
+
+        .filmstrip-wrapper::before,
+        .filmstrip-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            width: 11px;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                #F5EDE0 0px,
+                #F5EDE0 9px,
+                transparent 9px,
+                transparent 20px
+            );
+            border-radius: 1px;
+            opacity: 0.92;
+        }
+
+        .filmstrip-wrapper::before { left: 5px; }
+        .filmstrip-wrapper::after { right: 5px; }
+
+        .film-frame {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            background: #262222;
+            overflow: hidden;
+            border-radius: 1px;
+            box-shadow: inset 0 0 6px rgba(0,0,0,0.6);
+        }
+
+        .film-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .film-frame:hover img {
+            transform: scale(1.04);
+        }
+
+        .photo-1-fit { object-position: center 22%; }
+        .photo-2-fit { object-position: center 18%; }
+        .photo-3-fit { object-position: center 45%; }
+        .photo-4-fit { object-position: center 28%; }
+        .photo-5-fit { object-position: center 25%; }
+
+        .satin-bow {
+            position: absolute;
+            top: 4%;
+            right: 2%;
+            width: 105px;
+            height: 75px;
+            z-index: 16;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
+        }
+
+        .cherries-sticker {
+            position: absolute;
+            bottom: 2%;
+            right: 1%;
+            width: 78px;
+            height: 78px;
+            z-index: 16;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.35));
+        }
+
+        /* PAGE 4: OUR SONG */
+        .song-collage-bg {
+            position: absolute;
+            inset: 0;
+            background-color: #5A1422;
+            background-image:
+                radial-gradient(circle at 30% 25%, rgba(130, 32, 50, 0.45), rgba(64, 13, 25, 0.95)),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leather)' opacity='0.14'/%3E%3C/svg%3E");
+        }
+
+        .torn-paper-sheet {
+            position: absolute;
+            inset: 0;
+            background-color: #EFE5D4;
+            background-image:
+                radial-gradient(circle at 70% 35%, rgba(255,255,255,0.7), rgba(215, 198, 172, 0.5)),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='crumple'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='4' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fff8ee' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='55' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23crumple)' opacity='0.5'/%3E%3C/svg%3E");
+            clip-path: polygon(
+                64% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 42%,
+                8% 39%, 15% 34%, 24% 31%, 33% 25%, 42% 21%, 50% 14%, 58% 8%
+            );
+            filter: drop-shadow(-6px -6px 14px rgba(0, 0, 0, 0.45));
+            z-index: 2;
+        }
+
+        .music-player-stage {
+            position: relative;
+            width: min(90vw, 390px);
+            height: min(84vh, 630px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .burgundy-player-card {
+            position: relative;
+            width: 86%;
+            background: linear-gradient(160deg, #641726 0%, #4C0F1C 100%);
+            border-radius: 3px;
+            padding: 14px 14px 20px 14px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+            z-index: 12;
+            text-align: center;
+            border: 1px solid rgba(214, 177, 109, 0.22);
+        }
+
+        .song-invite-link {
+            display: inline-block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(0.76rem, 2.9vw, 0.9rem);
+            letter-spacing: 0.09em;
+            color: #F6EAD7;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: rgba(214, 177, 109, 0.75);
+            margin-bottom: 10px;
+            transition: color 0.25s ease, transform 0.25s ease;
+            cursor: pointer;
+        }
+
+        .song-invite-link:hover {
+            color: var(--antique-gold);
+            transform: scale(1.02);
+        }
+
+        .player-photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1.04;
+            overflow: hidden;
+            border-radius: 2px;
+            background: #2A0A11;
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
+            display: block;
+        }
+
+        .player-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            transition: transform 0.5s ease;
+        }
+
+        .player-photo-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        .player-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            margin-top: 16px;
+        }
+
+        .yt-play-trigger {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #18080B;
+            color: #F8F1E5;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+            border: 1px solid rgba(214, 177, 109, 0.4);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+            text-decoration: none;
+        }
+
+        .yt-play-trigger:hover {
+            transform: scale(1.1);
+            background: #2C0B12;
+        }
+
+        .vintage-camera-prop {
+            position: absolute;
+            bottom: 2%;
+            left: -2%;
+            width: 195px;
+            height: 135px;
+            transform: rotate(-14deg);
+            z-index: 14;
+            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+            pointer-events: none;
+        }
+
+        .red-bouquet-prop {
+            position: absolute;
+            bottom: 2%;
+            right: -2%;
+            width: 135px;
+            height: 175px;
+            transform: rotate(6deg);
+            z-index: 15;
+            filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.35));
+            pointer-events: none;
+        }
+
+        /* PAGE 5: THE ROAD OF LOVE */
+        .road-page-bg {
+            background-color: #FCFBF9;
+            color: #4A101D;
+        }
+
+        .road-canvas-wrapper {
+            position: relative;
+            width: min(96vw, 430px);
+            height: min(86vh, 690px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .road-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .road-quote-box {
+            position: absolute;
+            top: 23%;
+            right: 8%;
+            width: 54%;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .road-quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: clamp(1.35rem, 5vw, 1.75rem);
+            line-height: 1.22;
+            color: #4A101D;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        .road-bottom-heart {
+            position: absolute;
+            bottom: 66px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 36px;
+            z-index: 10;
+            animation: heartbeat 2.4s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            15% { transform: translateX(-50%) scale(1.12); }
+            30% { transform: translateX(-50%) scale(1); }
+            45% { transform: translateX(-50%) scale(1.08); }
+        }
+
+        /* NAVIGATION HUD */
+        .nav-hud {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(34, 7, 13, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(214, 177, 109, 0.28);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            transition: opacity 0.4s ease;
+            max-width: calc(100vw - 24px);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #F8F1E5;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.92rem;
+            letter-spacing: 0.04em;
+            padding: 4px 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.28;
+            cursor: default;
+        }
+
+        .nav-btn:not(:disabled):hover {
+            color: var(--antique-gold);
+        }
+
+        .page-dots {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(248, 241, 229, 0.35);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            width: 18px;
+            border-radius: 999px;
+            background: var(--antique-gold);
+        }
+
+        .photo-setup-pill {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 60;
+            background: rgba(42, 9, 16, 0.85);
+            color: #E8C98B;
+            border: 1px solid rgba(214, 177, 109, 0.4);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+
+        .photo-setup-pill.visible {
+            display: inline-flex;
+        }
+    </style>
+</head>
+<body class="burgundy-texture">
+
+    <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+    <button id="photoUploadTrigger" class="photo-setup-pill" title="Select your 5 personal photos to preview immediately">
+        <span>✦ Select 5 Photos</span>
+    </button>
+    <input type="file" id="multiPhotoInput" accept="image/*" multiple class="hidden">
+
+    <!-- PAGE 1: ENVELOPE -->
+    <section id="page-1" class="page-section active" aria-label="The Secret Envelope">
+        <h1 class="envelope-prompt" id="envelopePrompt">Open it</h1>
+
+        <div class="envelope-wrapper" id="envelopeTrigger" role="button" tabindex="0" aria-label="Open romantic New Year letter">
+            <div class="envelope-body">
+                <div class="envelope-letter-peek">
+                    <span>HAPPY NEW YEAR</span>
+                </div>
+                <div class="flap-top"></div>
+                <div class="flap-left"></div>
+                <div class="flap-right"></div>
+                <div class="flap-bottom"></div>
+
+                <div class="wax-seal">
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
+                        <defs>
+                            <radialGradient id="goldWaxGrad" cx="38%" cy="32%" r="65%">
+                                <stop offset="0%" stop-color="#F7E2A6"/>
+                                <stop offset="45%" stop-color="#D7B063"/>
+                                <stop offset="85%" stop-color="#A87E35"/>
+                                <stop offset="100%" stop-color="#876121"/>
+                            </radialGradient>
+                            <filter id="embossShadow">
+                                <feDropShadow dx="0" dy="1.5" stdDeviation="1" flood-color="#5C3F10" flood-opacity="0.65"/>
+                            </filter>
+                        </defs>
+                        <path d="M50,6 C62,5 73,10 81,18 C90,26 95,38 94,51 C93,64 87,76 77,84 C67,92 54,95 41,93 C28,91 17,83 11,72 C5,61 5,47 10,35 C15,23 25,13 37,9 C41,7 46,6 50,6 Z" fill="url(#goldWaxGrad)"/>
+                        <circle cx="50" cy="50" r="33" fill="none" stroke="#9C732C" stroke-width="2.5" opacity="0.75"/>
+                        <circle cx="50" cy="50" r="31.5" fill="none" stroke="#FCEAB8" stroke-width="1" opacity="0.6"/>
+                        <path d="M50,68 C50,68 31,54 31,41 C31,34 36.5,29 42.5,29 C46.5,29 49,31.5 50,34 C51,31.5 53.5,29 57.5,29 C63.5,29 69,34 69,41 C69,54 50,68 50,68 Z"
+                              fill="none" stroke="#7A5418" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#embossShadow)"/>
+                        <path d="M50,67 C50,67 32,53.5 32,41 C32,34.5 37,30 42.5,30 C46.5,30 49,32.5 50,34.8"
+                              fill="none" stroke="#FBE6AA" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: LOVE LETTER -->
+    <section id="page-2" class="page-section" aria-label="New Year Love Letter">
+        <div class="letter-container">
+            <div class="glass-heart-emblem" aria-hidden="true">
+                <svg viewBox="0 0 120 115" width="100%" height="100%">
+                    <defs>
+                        <radialGradient id="rubyGlass" cx="35%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="#B8293D"/>
+                            <stop offset="45%" stop-color="#7A1322"/>
+                            <stop offset="85%" stop-color="#4A0812"/>
+                            <stop offset="100%" stop-color="#32040B"/>
+                        </radialGradient>
+                        <linearGradient id="glassHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+                            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+                            <stop offset="100%" stop-color="#FF9EAA" stop-opacity="0.35"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M60,104 C60,104 12,73 12,38 C12,20 26,8 42,8 C51,8 57,13 60,19 C63,13 69,8 78,8 C94,8 108,20 108,38 C108,73 60,104 60,104 Z"
+                          fill="url(#rubyGlass)" stroke="#9E2235" stroke-width="1.5"/>
+                    <path d="M60,86 C60,86 25,62 25,38 C25,26 34,18 44,18 C51,18 57,22 60,28 C63,22 69,18 76,18 C86,18 95,26 95,38 C95,62 60,86 60,86 Z"
+                          fill="none" stroke="#36050C" stroke-width="3" opacity="0.65"/>
+                    <path d="M60,85 C60,85 26,61 26,38 C26,27 34.5,19 44,19 C51,19 57,23 60,29"
+                          fill="none" stroke="url(#glassHighlight)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M23,28 C25,19 33,14 41,14" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/>
+                    <path d="M84,15 C92,17 98,23 99,31" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+                </svg>
+            </div>
+
+            <article class="handmade-paper">
+                <h2 class="letter-heading">HAPPY NEW YEAR</h2>
+                <p class="letter-body">
+                    My lovely Rose I just wanted to take this day as a little reminder of how special you are to me. Having you in my life makes everything a little brighter and every ordinary day a little more beautiful. I’m so grateful for all the moments we share, every laugh, every conversation, and every little memory we create together. I hope we get to celebrate countless more special days together, make beautiful memories, and keep choosing each other every single day. You mean more to me than words could ever explain. I love you endlessly.
+                </p>
+                <div class="letter-signature">-Yours, Body</div>
+            </article>
+        </div>
+    </section>
+
+    <!-- PAGE 3: OUR MEMORIES -->
+    <section id="page-3" class="page-section" aria-label="Our Memories Filmstrip">
+        <div class="scrapbook-stage">
+            <div class="favorite-sticker">
+                Favorite<br>person
+                <svg width="26" height="26" viewBox="0 0 30 30" style="display:inline-block; vertical-align:bottom; margin-left:2px;">
+                    <path d="M6,6 Q18,8 20,23 M14,19 L20,24 L25,17" fill="none" stroke="#6D1B28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <div class="satin-bow" aria-hidden="true">
+                <svg viewBox="0 0 140 100" width="100%" height="100%">
+                    <defs>
+                        <linearGradient id="satinRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#A81E32"/>
+                            <stop offset="50%" stop-color="#781120"/>
+                            <stop offset="100%" stop-color="#4A0812"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M65,42 L38,88 L54,84 L62,94 L72,46 Z" fill="url(#satinRed)"/>
+                    <path d="M75,42 L104,86 L88,83 L80,93 L68,46 Z" fill="url(#satinRed)"/>
+                    <path d="M68,38 C42,10 12,18 16,42 C20,62 48,52 68,42 Z" fill="url(#satinRed)" stroke="#B8293D" stroke-width="0.8"/>
+                    <path d="M72,38 C98,10 128,18 124,42 C120,62 92,52 72,42 Z" fill="url(#satinRed)" stroke="#B8293D" stroke-width="0.8"/>
+                    <rect x="62" y="30" width="16" height="18" rx="5" fill="#630D19" stroke="#B8293D" stroke-width="0.8"/>
+                </svg>
+            </div>
+
+            <div class="lined-scrapbook-paper" aria-hidden="true">
+                <div class="faint-script-lines">
+                    the one<br>
+                    ♥ with a<br>
+                    thousand<br>
+                    memories ♥<br>
+                    every laugh<br>
+                    every glance<br>
+                    our story ♥<br>
+                    written in<br>
+                    the stars<br>
+                    forever &amp;<br>
+                    always ♥<br>
+                    my rose
+                </div>
+            </div>
+
+            <div class="filmstrip-wrapper">
+                <div class="film-frame">
+                    <img data-photo-index="0" alt="Us together close-up" class="photo-1-fit">
+                </div>
+                <div class="film-frame">
+                    <img data-photo-index="1" alt="My lovely Rose" class="photo-2-fit">
+                </div>
+                <div class="film-frame">
+                    <img data-photo-index="2" alt="Our hands together" class="photo-3-fit">
+                </div>
+                <div class="film-frame">
+                    <img data-photo-index="3" alt="Our childhood memory" class="photo-4-fit">
+                </div>
+                <div class="film-frame">
+                    <img data-photo-index="4" alt="Us together at the museum" class="photo-5-fit">
+                </div>
+            </div>
+
+            <div class="cherries-sticker" aria-hidden="true">
+                <svg viewBox="0 0 100 100" width="100%" height="100%">
+                    <defs>
+                        <radialGradient id="cherryGrad" cx="35%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#C92A3E"/>
+                            <stop offset="55%" stop-color="#7E1120"/>
+                            <stop offset="100%" stop-color="#42060E"/>
+                        </radialGradient>
+                    </defs>
+                    <path d="M34,62 Q48,32 68,14 Q64,38 66,64" fill="none" stroke="#6B5E3A" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="32" cy="70" r="17" fill="url(#cherryGrad)"/>
+                    <ellipse cx="26" cy="63" rx="4" ry="2.2" transform="rotate(-30 26 63)" fill="#FFFFFF" opacity="0.55"/>
+                    <circle cx="66" cy="72" r="17" fill="url(#cherryGrad)"/>
+                    <ellipse cx="60" cy="65" rx="4" ry="2.2" transform="rotate(-30 60 65)" fill="#FFFFFF" opacity="0.55"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: OUR SONG -->
+    <section id="page-4" class="page-section" aria-label="Our Song">
+        <div class="song-collage-bg"></div>
+        <div class="torn-paper-sheet"></div>
+
+        <div class="music-player-stage">
+            <div class="burgundy-player-card">
+                <a href="https://youtu.be/YD7YK0J0YiM?si=2OcK-HGRkOk4BAza"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="song-invite-link">
+                    CLICK HERE TO LISTEN TO OUR SONG
+                </a>
+
+                <a href="https://youtu.be/YD7YK0J0YiM?si=2OcK-HGRkOk4BAza"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="player-photo-frame"
+                   aria-label="Open our song on YouTube">
+                    <img data-photo-index="0" alt="Our special moment">
+                </a>
+
+                <div class="player-controls-row">
+                    <a href="https://youtu.be/YD7YK0J0YiM?si=2OcK-HGRkOk4BAza" target="_blank" rel="noopener noreferrer" aria-label="Previous track on YouTube" style="color:#1A070B; opacity:0.85;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                        </svg>
+                    </a>
+
+                    <a href="https://youtu.be/YD7YK0J0YiM?si=2OcK-HGRkOk4BAza" target="_blank" rel="noopener noreferrer" class="yt-play-trigger" aria-label="Listen to our song on YouTube">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </a>
+
+                    <a href="https://youtu.be/YD7YK0J0YiM?si=2OcK-HGRkOk4BAza" target="_blank" rel="noopener noreferrer" aria-label="Next track on YouTube" style="color:#1A070B; opacity:0.85;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="vintage-camera-prop" aria-hidden="true">
+                <svg viewBox="0 0 220 150" width="100%" height="100%">
+                    <defs>
+                        <linearGradient id="camBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#9E1B2E"/>
+                            <stop offset="55%" stop-color="#751120"/>
+                            <stop offset="100%" stop-color="#4A0912"/>
+                        </linearGradient>
+                        <linearGradient id="silverRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F2EFE9"/>
+                            <stop offset="50%" stop-color="#BDB6AA"/>
+                            <stop offset="100%" stop-color="#7D766C"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="10" y="22" width="195" height="118" rx="18" fill="url(#camBody)" stroke="#B52B3F" stroke-width="1.5"/>
+                    <circle cx="34" cy="76" r="11" fill="url(#silverRing)"/>
+                    <path d="M34,71 C34,71 28,67 28,63 C28,61 30,59.5 32,59.5 C33.2,59.5 34,60.5 34,61.5 C34,60.5 34.8,59.5 36,59.5 C38,59.5 40,61 40,63 C40,67 34,71 34,71 Z" fill="#F8F1E5"/>
+                    <circle cx="48" cy="60" r="3" fill="#FFF" opacity="0.8"/>
+                    <circle cx="24" cy="96" r="2.5" fill="#FFF" opacity="0.75"/>
+                    <circle cx="122" cy="82" r="46" fill="url(#silverRing)" stroke="#5C554C" stroke-width="2"/>
+                    <circle cx="122" cy="82" r="38" fill="#1C1A1A"/>
+                    <circle cx="122" cy="82" r="32" fill="none" stroke="#D6CFC2" stroke-width="2"/>
+                    <circle cx="122" cy="82" r="22" fill="#0D0C0C"/>
+                    <ellipse cx="114" cy="74" rx="8" ry="5" transform="rotate(-35 114 74)" fill="#4D6B82" opacity="0.45"/>
+                </svg>
+            </div>
+
+            <div class="red-bouquet-prop" aria-hidden="true">
+                <svg viewBox="0 0 150 200" width="100%" height="100%">
+                    <polygon points="20,45 130,45 85,155 65,155" fill="#E8DEC8" stroke="#CFC2A8" stroke-width="1"/>
+                    <path d="M62,65 L73,135 M75,60 L75,135 M88,65 L77,135 M55,75 L72,135 M95,75 L78,135" stroke="#365932" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M52,65 C48,45 58,36 63,45 C68,36 76,45 72,65 Z" fill="#9E192B"/>
+                    <path d="M67,58 C63,38 73,28 78,38 C83,28 91,38 87,58 Z" fill="#B82337"/>
+                    <path d="M80,68 C76,48 86,39 91,48 C96,39 104,48 100,68 Z" fill="#8A1222"/>
+                    <path d="M44,76 C40,58 49,50 54,58 C59,50 66,58 62,76 Z" fill="#7D101E"/>
+                    <path d="M88,78 C84,60 93,52 98,60 C103,52 110,60 106,78 Z" fill="#A61C2E"/>
+                    <polygon points="26,68 75,112 124,68 86,155 64,155" fill="#F5EDE0" opacity="0.92" stroke="#D6C8B0" stroke-width="1"/>
+                    <path d="M75,148 C58,136 48,148 62,156 C52,168 62,178 75,154 C88,178 98,168 88,156 C102,148 92,136 75,148 Z" fill="none" stroke="#5A4A3F" stroke-width="2.2"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: THE ROAD OF LOVE -->
+    <section id="page-5" class="page-section road-page-bg" aria-label="The Road of Love">
+        <div class="road-canvas-wrapper">
+            <svg class="road-svg" viewBox="0 0 390 740" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 415,45
+                         C 340,95 290,95 245,55
+                         C 185,5 70,25 55,115
+                         C 42,195 115,245 110,335
+                         C 105,415 170,445 235,405
+                         C 315,355 385,415 365,495
+                         C 345,575 235,570 175,525
+                         C 95,465 -5,515 15,610
+                         C 30,680 75,705 82,750"
+                      fill="none" stroke="#585454" stroke-width="46" stroke-linecap="round"/>
+
+                <path d="M 415,45
+                         C 340,95 290,95 245,55
+                         C 185,5 70,25 55,115
+                         C 42,195 115,245 110,335
+                         C 105,415 170,445 235,405
+                         C 315,355 385,415 365,495
+                         C 345,575 235,570 175,525
+                         C 95,465 -5,515 15,610
+                         C 30,680 75,705 82,750"
+                      fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="round"/>
+
+                <path d="M 415,45
+                         C 340,95 290,95 245,55
+                         C 185,5 70,25 55,115
+                         C 42,195 115,245 110,335
+                         C 105,415 170,445 235,405
+                         C 315,355 385,415 365,495
+                         C 345,575 235,570 175,525
+                         C 95,465 -5,515 15,610
+                         C 30,680 75,705 82,750"
+                      fill="none" stroke="#4D4A4A" stroke-width="38" stroke-linecap="round"/>
+
+                <path d="M 415,45
+                         C 340,95 290,95 245,55
+                         C 185,5 70,25 55,115
+                         C 42,195 115,245 110,335
+                         C 105,415 170,445 235,405
+                         C 315,355 385,415 365,495
+                         C 345,575 235,570 175,525
+                         C 95,465 -5,515 15,610
+                         C 30,680 75,705 82,750"
+                      fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-dasharray="14 14" stroke-linecap="butt"/>
+            </svg>
+
+            <div class="road-quote-box">
+                <p class="road-quote-text">
+                    Do you have a map?<br>
+                    Because I keep getting lost in your eyes.
+                </p>
+            </div>
+
+            <div class="road-bottom-heart" aria-hidden="true">
+                <svg viewBox="0 0 60 55" width="100%" height="100%">
+                    <path d="M30,50 C30,50 4,33 4,16 C4,7 11,2 19,2 C24,2 28,5 30,9 C32,5 36,2 41,2 C49,2 56,7 56,16 C56,33 30,50 30,50 Z" fill="#4A101D"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <nav class="nav-hud" aria-label="Scrapbook Page Navigation">
+        <button class="nav-btn" id="prevBtn" aria-label="Previous Page" disabled>
+            ‹ Prev
+        </button>
+
+        <div class="page-dots" id="pageDots">
+            <span class="dot active" data-target="1" aria-label="Page 1: Envelope"></span>
+            <span class="dot" data-target="2" aria-label="Page 2: Love Letter"></span>
+            <span class="dot" data-target="3" aria-label="Page 3: Our Memories"></span>
+            <span class="dot" data-target="4" aria-label="Page 4: Our Song"></span>
+            <span class="dot" data-target="5" aria-label="Page 5: Road of Love"></span>
+        </div>
+
+        <button class="nav-btn" id="nextBtn" aria-label="Next Page">
+            Next ›
+        </button>
+    </nav>
+
+    <script>
+        const PERSONAL_PHOTO_URLS = [
+            "https://i.ibb.co/Z6nmnypQ/IMG-4006.jpg",
+            "https://i.ibb.co/YBLfX4Cn/IMG-4007.jpg",
+            "https://i.ibb.co/kgTLjTL5/IMG-4008.jpg",
+            "https://i.ibb.co/3XBCmBB/IMG-4009.jpg",
+            "https://i.ibb.co/7N6nTktZ/IMG-4010.jpg"
+        ];
+
+        (function() {
+            const totalPages = 5;
+            let currentPage = 1;
+            let envelopeOpened = false;
+
+            const pages = Array.from({ length: totalPages }, (_, i) => document.getElementById(`page-${i + 1}`));
+            const dots = Array.from(document.querySelectorAll('.dot'));
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const envelopeTrigger = document.getElementById('envelopeTrigger');
+            const envelopePrompt = document.getElementById('envelopePrompt');
+
+            function createSparkles() {
+                const container = document.getElementById('sparkleLayer');
+                const starPositions = [
+                    { top: '8%', left: '14%', size: 12, dur: '3.8s', delay: '0s' },
+                    { top: '14%', left: '84%', size: 14, dur: '4.5s', delay: '1.1s' },
+                    { top: '28%', left: '90%', size: 9, dur: '3.2s', delay: '0.6s' },
+                    { top: '76%', left: '10%', size: 13, dur: '4.2s', delay: '1.8s' },
+                    { top: '82%', left: '86%', size: 11, dur: '3.6s', delay: '0.4s' },
+                    { top: '19%', left: '26%', size: 8, dur: '5s', delay: '2.1s' },
+                    { top: '68%', left: '92%', size: 10, dur: '4.1s', delay: '1.4s' }
+                ];
+
+                starPositions.forEach(pos => {
+                    const star = document.createElement('div');
+                    star.className = 'gold-star';
+                    star.style.top = pos.top;
+                    star.style.left = pos.left;
+                    star.style.setProperty('--dur', pos.dur);
+                    star.style.setProperty('--delay', pos.delay);
+                    star.innerHTML = `<svg width="${pos.size}" height="${pos.size}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/></svg>`;
+                    container.appendChild(star);
+                });
+            }
+
+            function goToPage(pageNumber) {
+                if (pageNumber < 1 || pageNumber > totalPages) return;
+                currentPage = pageNumber;
+
+                pages.forEach((sec, idx) => {
+                    sec.classList.toggle('active', idx + 1 === currentPage);
+                });
+
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx + 1 === currentPage);
+                });
+
+                prevBtn.disabled = currentPage === 1;
+                nextBtn.disabled = currentPage === totalPages;
+
+                document.getElementById('sparkleLayer').style.opacity = currentPage === 5 ? '0' : '1';
+            }
+
+            function openEnvelope() {
+                if (envelopeOpened) {
+                    goToPage(2);
+                    return;
+                }
+                envelopeOpened = true;
+                envelopeTrigger.classList.add('opened');
+                envelopePrompt.style.opacity = '0';
+                envelopePrompt.style.transform = 'translateY(-10px)';
+
+                setTimeout(() => {
+                    goToPage(2);
+                }, 1150);
+            }
+
+            envelopeTrigger.addEventListener('click', openEnvelope);
+            envelopeTrigger.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openEnvelope();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+            nextBtn.addEventListener('click', () => {
+                if (currentPage === 1 && !envelopeOpened) {
+                    openEnvelope();
+                } else {
+                    goToPage(currentPage + 1);
+                }
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const target = parseInt(dot.getAttribute('data-target'), 10);
+                    if (target > 1 && !envelopeOpened) {
+                        envelopeOpened = true;
+                        envelopeTrigger.classList.add('opened');
+                    }
+                    goToPage(target);
+                });
+            });
+
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            document.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            document.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].screenX - touchStartX;
+                const dy = e.changedTouches[0].screenY - touchStartY;
+
+                if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    if (dx < 0 && currentPage < totalPages) {
+                        if (currentPage === 1 && !envelopeOpened) {
+                            openEnvelope();
+                        } else {
+                            goToPage(currentPage + 1);
+                        }
+                    } else if (dx > 0 && currentPage > 1) {
+                        goToPage(currentPage - 1);
+                    }
+                }
+            }, { passive: true });
+
+            const allPhotoImgs = document.querySelectorAll('img[data-photo-index]');
+            const uploadTrigger = document.getElementById('photoUploadTrigger');
+            const multiPhotoInput = document.getElementById('multiPhotoInput');
+
+            const fallbackLabels = [
+                'Photo 1: Us Together',
+                'Photo 2: My Lovely Rose',
+                'Photo 3: Our Hands',
+                'Photo 4: Childhood Memory',
+                'Photo 5: At The Museum'
+            ];
+
+            allPhotoImgs.forEach(img => {
+                const idx = parseInt(img.getAttribute('data-photo-index'), 10);
+                img.src = PERSONAL_PHOTO_URLS[idx] || `photos/photo${idx + 1}.jpg`;
+                img.addEventListener('error', function() {
+                    uploadTrigger.classList.add('visible');
+                    this.src = `https://placehold.co/600x750/4A101D/F8F1E5?text=${encodeURIComponent(fallbackLabels[idx])}`;
+                }, { once: true });
+            });
+
+            uploadTrigger.addEventListener('click', () => multiPhotoInput.click());
+
+            multiPhotoInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files || []).slice(0, 5);
+                if (!files.length) return;
+
+                files.forEach((file, idx) => {
+                    const objectUrl = URL.createObjectURL(file);
+                    document.querySelectorAll(`img[data-photo-index="${idx}"]`).forEach(imgEl => {
+                        imgEl.src = objectUrl;
+                    });
+                });
+
+                if (files.length === 5) {
+                    uploadTrigger.classList.remove('visible');
+                }
+            });
+
+            createSparkles();
+        })();
+    </script>
+</body>
+</html>
